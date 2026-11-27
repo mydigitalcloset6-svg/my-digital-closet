@@ -101,8 +101,15 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:7
 <button class="sp" id="spb" data-act="welcome"></button><button class="sp" data-act="help" aria-label="Ayuda y manual">Ayuda</button><nav id="nav"></nav></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog><div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const K="mdc-v1",$=s=>document.querySelector(s);
+  const K="mdc-v1",$=s=>document.querySelector(s);
+  const SUPABASE_URL = "https://fvmdoesjzapkddlxrcrh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-U0CQLCk9DLdVk3vYRVtLA_g0mmjqYS";
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 let S={g:[],o:[],p:{},south:false,tab:"hoy",sp:"",guide:"vera"};
 try{const r=localStorage.getItem(K);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
 try{if(S.sp=="g")S.sp="o";S.o.forEach(o=>{if(o.sp=="g")o.sp="o"});for(const k of Object.keys(S.p))if(k.slice(0,2)=="g:"){S.p["o"+k.slice(1)]=S.p[k];delete S.p[k]}S.g.forEach(g=>{if(g.cat=="top")g.cat="playera";if(g.cat=="bottom")g.cat="pantalon"})}catch(e){}
