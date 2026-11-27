@@ -1,0 +1,33 @@
+MY DIGITAL CLOSET — PAQUETE PWA
+
+Contenido
+- index.html: la aplicación adaptada para publicarse como PWA.
+- manifest.webmanifest: nombre, iconos y modo de apertura.
+- service-worker.js: guarda la estructura básica para que la app pueda abrirse sin conexión después de cargarla una vez.
+- icon-192.png e icon-512.png: iconos de instalación.
+
+PUBLICAR (recomendación: GitHub Pages)
+1. Pidan a una persona adulta responsable o a su docente que les acompañe con la cuenta y publicación.
+2. Entren a https://github.com y creen un repositorio nuevo llamado my-digital-closet. Para GitHub Free, Pages se publica desde repositorios públicos: el código quedará visible en Internet.
+3. Suban TODOS los archivos de esta carpeta a la raíz del repositorio. Debe quedar index.html directamente en la raíz, no dentro de otra carpeta.
+4. En el repositorio abran Settings > Pages. En Build and deployment seleccionen Deploy from a branch, elijan la rama main y la carpeta /(root), y guarden.
+5. Esperen a que termine la publicación y abran la dirección que GitHub Pages muestre en Settings > Pages. La dirección normalmente tiene formato https://USUARIO.github.io/my-digital-closet/
+6. Comprueben que la dirección empieza con https:// y que la app abre correctamente en un celular.
+7. Solo cuando la dirección esté funcionando, creen un QR que apunte a ESA dirección. Prueben el QR con otro teléfono.
+
+INSTALACIÓN
+- Android: abrir el enlace en Chrome y elegir Instalar app o Agregar a pantalla de inicio.
+- iPhone: abrir el enlace en Safari > Compartir > Agregar a pantalla de inicio.
+- La instalación como PWA depende del navegador y del sistema operativo; no es un APK ni una app publicada en Play Store.
+
+IMPORTANTE ANTES DE PUBLICAR
+- GitHub Pages sirve el sitio públicamente. No suban contraseñas, claves privadas, datos personales, fotos de usuarios ni bases de datos.
+- Esta app guarda prendas y outfits localmente en el dispositivo (localStorage); no hay sincronización entre dispositivos ni respaldo en la nube. Borrar datos del navegador o desinstalar puede hacer que se pierdan.
+- El Service Worker permite cargar la estructura de la app sin conexión después de una primera visita, pero las funciones que necesitan Internet (por ejemplo, fuentes externas o una futura IA conectada) no funcionarán sin conexión.
+- Revisen el aviso de privacidad antes de compartir la app con público.
+- El botón de Premium de la versión actual no cobra realmente; no anuncien cobros ni suscripciones activas hasta integrar y probar un sistema de pagos seguro.
+
+Documentación
+- GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- Crear un sitio: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+- PWA instalable: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
