@@ -106,7 +106,7 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:7
   const K="mdc-v1",$=s=>document.querySelector(s);
   const SUPABASE_URL = "https://fvmdoesjzapkddlxrcrh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-U0CQLCk9DLdVk3vYRVtLA_g0mmjqYS";
-const supabase = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
