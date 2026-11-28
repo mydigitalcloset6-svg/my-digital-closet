@@ -46,6 +46,14 @@ main{max-width:980px;margin:0 auto;padding:12px 20px 110px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;white-space:nowrap}
 .chip.on{background:var(--sd);border-color:var(--ac);color:#1F2A24;font-weight:700}
 .gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px;margin-top:16px}
+.gallery-item{padding:10px;border-radius:20px;transition:transform .18s ease,border-color .18s ease;overflow:hidden}
+.gallery-item:active{transform:scale(.985)}
+.gallery-photo{display:grid;place-items:center;min-height:190px;border-radius:14px;background:#f1eee5;overflow:hidden}
+.gallery-photo img{width:100%;height:210px;aspect-ratio:auto;object-fit:contain!important;padding:12px;border-radius:14px;background:#f1eee5}
+.gallery-item span{margin-top:10px;font-size:14px;font-weight:700;color:var(--tx)}
+.gallery-item em{display:inline-block;margin-top:3px;padding:3px 9px;border-radius:99px;background:var(--sd);color:#39483f;font-size:11px;font-weight:700}
+@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}.gallery-photo{min-height:230px}.gallery-photo img{height:250px}}
 .it{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px;text-align:left}
 .it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--sd);display:block}
 .it span{display:block;font-weight:500;margin-top:6px;font-size:14px}.it em{font-style:normal;color:var(--mut);font-size:12px}
@@ -293,7 +301,7 @@ ${cols?`<div class="sw" title="Colores de tu closet">${cols}</div>`:""}${top&&to
 closet(){const all=mine(),l=all.filter(g=>F=="all"||(F=="fav"?g.fav:g.cat==F)),photos=l.filter(g=>g.img&&!g.img.startsWith("data:image/svg+xml"));
 return `<div class="top"><h2>${GALLERY?"Galería de fotos":"Mi closet"}</h2><div class="row"><button class="btn g" data-act="galleryToggle">${GALLERY?"Volver al clóset":"Ver galería"}</button>${GALLERY?"":'<button class="btn" data-act="add">Agregar prenda</button>'}</div></div>
 <div class="chips">${[["all","Todo"],["fav","Favoritas"],...Object.entries(CATS)].map(([k,v])=>`<button class="chip ${F==k?"on":""}" data-act="filter" data-k="${k}">${v}</button>`).join("")}</div>
-${GALLERY?(photos.length?`<p class="mut">${photos.length} foto${photos.length==1?"":"s"} guardada${photos.length==1?"":"s"} en este espacio</p><div class="gr">${photos.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${esc(g.name)}</span><em>${CATS[g.cat]||"Prenda"}</em></button>`).join("")}</div>`:`<section class="card empty"><h3>Aún no hay fotos en tu galería</h3><p class="mut">Agrega una foto al guardar una prenda y aparecerá aquí automáticamente.</p><button class="btn" data-act="add">Agregar prenda</button></section>`):all.length?`<div class="gr">${l.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${g.fav?"★ ":""}${esc(g.name)}</span><em>${CATS[g.cat]}</em></button>`).join("")||`<p class="mut">No hay prendas en esta categoría.</p>`}</div>`:empty}`},
+${GALLERY?(photos.length?`<p class="mut">${photos.length} foto${photos.length==1?"":"s"} guardada${photos.length==1?"":"s"} en este espacio</p><div class="gr gallery-grid">${photos.map(g=>`<button class="it gallery-item" data-act="open" data-i="${g.id}" aria-label="Ver ${esc(g.name)}"><div class="gallery-photo">${img(g)}</div><span>${esc(g.name)}</span><em>${CATS[g.cat]||"Prenda"}</em></button>`).join("")}</div>`:`<section class="card empty"><h3>Aún no hay fotos en tu galería</h3><p class="mut">Agrega una foto al guardar una prenda y aparecerá aquí automáticamente.</p><button class="btn" data-act="add">Agregar prenda</button></section>`):all.length?`<div class="gr">${l.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${g.fav?"★ ":""}${esc(g.name)}</span><em>${CATS[g.cat]}</em></button>`).join("")||`<p class="mut">No hay prendas en esta categoría.</p>`}</div>`:empty}`},
 crear(){const ids=Object.values(B.sel).filter(Boolean);
 return `<div class="top"><h2>Armar outfit</h2><button class="btn g" data-act="surprise">Sorpréndeme</button></div>
 ${mine().length?`<section class="card">${ids.length?comp(ids)+adv(ids):`<p class="mut" style="margin:0">Elige una prenda de cada tipo para ver tu look.</p>`}
