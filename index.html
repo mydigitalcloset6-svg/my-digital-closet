@@ -282,9 +282,6 @@ help(){show(`<h2>Cómo usar My Digital Closet</h2><details><summary>Primeros pas
 gok(){const n=$("#gn").value.trim(),a=$("#ga").value.trim();if(!n||!a){toast("Escribe tu nombre y apellidos");return}if(!$("#gk").checked){toast("Acepta el aviso para continuar");return}S.name=n;S.ap=a;S.ok=true;save();$("#gate").remove();render()},
 cgen(){CS.c=$("#cc").value;CS.occ=$("#co").value;CS.set=colorSet(CS.c,CS.occ);render()},
 async ask(pq,mode,ex){const q=(typeof pq=="string"?pq:$("#q").value).trim();if(!q)return;CH.push({u:1,t:q});const r=localAsk(q,mode,ex);CH.push({t:r});render()},
-if(AI_ENDPOINT){try{const x=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,mode:mode||"chat",outfit:ex||null,sp:S.sp,season:curSea(),closet:mine().map(g=>({n:g.name,c:g.cat,col:g.color}))})});r=(await x.json()).reply||""}catch(e){}}
-if(!r)r=mode=="improve"?"Para analizar tu outfit con IA hay que conectar el servicio. Mientras tanto: un solo color protagonista, neutros en el resto y calzado limpio.":localAsk(q);
-CH.push({t:r});render()},
 tryph(){$("#tf").click()},
 prem(){show(`<h2>My Digital Closet Premium</h2><p class="mut">Gratis: asesor con IA (5 consultas al día) y hasta 50 prendas.</p><ul style="padding-left:18px"><li>Consultas con IA ilimitadas</li><li>Prendas ilimitadas</li><li>Probador realista con IA (próximamente)</li></ul><p class="mut">Precio sugerido: $39 MXN al mes o $299 MXN al año.</p><div class="row"><button class="btn" data-act="buy">Activar Premium</button><button class="btn g" data-act="close">Cerrar</button></div>`)},
 buy(){if(window.AndroidBilling&&AndroidBilling.buy)AndroidBilling.buy("premium");else toast("Se activará con Google Play al publicar")},
