@@ -218,11 +218,6 @@ else parts.push(hasClothes?"Para proponerte un conjunto completo, agrega al meno
 if(!parts.length)parts.push("Puedo ayudarte a elegir un outfit, combinar colores o adaptar tu ropa a la ocasión. Dime a dónde vas, cómo estará el clima o qué prenda quieres usar.");
 return hello+parts.join(" ");
 }
-if(o)p.push(o[2]);
-if(ck){const st=colorSet(COL[ck],oc);p.push("En "+ck+" ("+oc+"): "+st.slice(0,5).map(x=>x[0].toLowerCase()).join(", ")+".")}
-const g=suggest(sea);if(g)p.push("Con tu closet: "+why(g,sea));
-if(!p.length)p.push("Cuéntame la ocasión, el clima o un color y te armo algo. Ej: “¿Qué me pongo para una boda en rojo?”");
-return p.join(" ")}
 // vistas
 const V={
 hoy(){return hoyNew()},ia(){return iaView()},hoyOld(){const d=new Date(),i=sIdx(d),sea=SN[i];if(!sug||sug.some(x=>!G(x)))sug=suggest(sea);
