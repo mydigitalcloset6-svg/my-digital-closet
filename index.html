@@ -129,9 +129,16 @@ const TIP=["Capas ligeras, lino y colores frescos.","Telas transpirables y tonos
 const sIdx=d=>([3,3,0,0,0,1,1,1,2,2,2,3][d.getMonth()]+(S.south?2:0))%4;
 const sName=d=>SN[sIdx(d)];
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const P={top:"M30 20L42 14Q50 22 58 14L70 20L82 36L72 42L68 36V84H32V36L28 42L18 36Z",bottom:"M32 14H68L72 86H54L50 40L46 86H28Z",abrigo:"M28 16L42 12L50 22L58 12L72 16L84 40L74 46L72 40V90H28V40L26 46L16 40Z",shoes:"M12 58L40 54L52 64H86Q92 68 88 78H12Z",acc:"M28 42H72L78 86H22Z"};
-Object.assign(P,{playera:P.top,blusa:P.top,camisa:P.top,sueter:P.abrigo,traje:P.abrigo,pantalon:P.bottom,falda:"M36 16H64L84 86H16Z",short:"M28 18H72L76 62H54L50 42L46 62H24Z",vestido:"M40 10L50 18L60 10L66 38L84 90H16L34 38Z",otro:P.acc});
-const svg=(c,col)=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#F3D9A4' fill-opacity='.4'/><path d='${P[c]}' fill='${col}' stroke='#1F2A24' stroke-opacity='.3' stroke-width='1.5'/>${c=="acc"?"<path d='M38 42Q50 12 62 42' fill='none' stroke='#1F2A24' stroke-width='3'/>":""}</svg>`);
+const PHOTO={
+ top:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+ bottom:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+ abrigo:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85",
+ shoes:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+ acc:"https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&w=900&q=85",
+ vestido:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85"
+};
+const PHOTO_CAT={playera:"top",blusa:"top",camisa:"top",sueter:"abrigo",traje:"abrigo",pantalon:"bottom",falda:"bottom",short:"bottom",otro:"acc"};
+const svg=(c,col)=>PHOTO[PHOTO_CAT[c]||c]||PHOTO.acc;
 const img=g=>`<img src="${g.img||svg(g.cat,g.color)}" alt="${esc(g.name)}">`;
 const G=id=>S.g.find(g=>g.id==id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
