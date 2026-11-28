@@ -225,7 +225,7 @@ for(let i=0;i<60;i++){const full=F2.length&&(!T.length||!B.length||Math.random()
 let s=harm(it[0].color,it[1].color)[0]*2+(it[2]?harm(it[0].color,it[2].color)[0]*.5:0)+Math.random();it.forEach(g=>{s+=(g.wears||0)<2?.5:0;s+=g.fav?.5:0});if(s>bs){bs=s;best=it}}
 return best.map(g=>g.id)}
 const why=(ids,sea)=>{const it=ids.map(G);return `${it[0].name} con ${it[1].name.toLowerCase()}: ${harm(it[0].color,it[1].color)[1]}. Todo es apto para ${sea}${it.some(g=>g.cat=="abrigo")?" y el abrigo te cubre del fresco":""}.`};
-let sug=null,recs=[],recOcc="Informal",F="all",B={sel:{},name:""},cal={y:Math.max(2026,new Date().getFullYear()),m:new Date().getMonth()},draft=null;
+let sug=null,recs=[],recOcc="Informal",F="all",GALLERY=false,B={sel:{},name:""},cal={y:Math.max(2026,new Date().getFullYear()),m:new Date().getMonth()},draft=null;
 const comp=ids=>`<div class="comp">${ids.map(G).filter(Boolean).map(img).join("")}</div>`;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
 const empty=`<div class="card empty"><h2>Tu closet está vacío</h2><p class="mut">Fotografía tu primera prenda o carga ejemplos para probar la app.</p><div class="row" style="justify-content:center"><button class="btn" data-act="add">Agregar prenda</button><button class="btn g" data-act="demo">Cargar ejemplos</button></div></div>`;
@@ -290,10 +290,10 @@ ${sug?`<p class="mut">${why(sug,sea)}</p>${comp(sug)}<div class="row" style="mar
 <section class="card"><h2>Tu closet en números</h2><div class="stat" style="margin-top:10px"><div><b>${S.g.length}</b>prendas</div><div><b>${S.o.length}</b>outfits</div><div><b>${Object.keys(S.p).length}</b>días planeados</div></div>
 ${cols?`<div class="sw" title="Colores de tu closet">${cols}</div>`:""}${top&&top.wears?`<p class="mut" style="margin-bottom:0">Tu prenda favorita: <b style="color:var(--tx)">${esc(top.name)}</b> (${top.wears} usos)</p>`:`<p class="mut" style="margin-bottom:0">Marca “Usé hoy” en una prenda para ver tus favoritas.</p>`}
 <div class="row" style="margin-top:12px"><button class="chip" data-act="south">Hemisferio: ${S.south?"sur":"norte"}</button></div></section></div>`},
-closet(){const l=mine().filter(g=>F=="all"||(F=="fav"?g.fav:g.cat==F));
-return `<div class="top"><h2>Mi closet</h2><button class="btn" data-act="add">Agregar prenda</button></div>
+closet(){const all=mine(),l=all.filter(g=>F=="all"||(F=="fav"?g.fav:g.cat==F)),photos=l.filter(g=>g.img&&!g.img.startsWith("data:image/svg+xml"));
+return `<div class="top"><h2>${GALLERY?"Galería de fotos":"Mi closet"}</h2><div class="row"><button class="btn g" data-act="galleryToggle">${GALLERY?"Volver al clóset":"Ver galería"}</button>${GALLERY?"":'<button class="btn" data-act="add">Agregar prenda</button>'}</div></div>
 <div class="chips">${[["all","Todo"],["fav","Favoritas"],...Object.entries(CATS)].map(([k,v])=>`<button class="chip ${F==k?"on":""}" data-act="filter" data-k="${k}">${v}</button>`).join("")}</div>
-${mine().length?`<div class="gr">${l.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${g.fav?"★ ":""}${esc(g.name)}</span><em>${CATS[g.cat]}</em></button>`).join("")||`<p class="mut">No hay prendas en esta categoría.</p>`}</div>`:empty}`},
+${GALLERY?(photos.length?`<p class="mut">${photos.length} foto${photos.length==1?"":"s"} guardada${photos.length==1?"":"s"} en este espacio</p><div class="gr">${photos.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${esc(g.name)}</span><em>${CATS[g.cat]||"Prenda"}</em></button>`).join("")}</div>`:`<section class="card empty"><h3>Aún no hay fotos en tu galería</h3><p class="mut">Agrega una foto al guardar una prenda y aparecerá aquí automáticamente.</p><button class="btn" data-act="add">Agregar prenda</button></section>`):all.length?`<div class="gr">${l.map(g=>`<button class="it" data-act="open" data-i="${g.id}">${img(g)}<span>${g.fav?"★ ":""}${esc(g.name)}</span><em>${CATS[g.cat]}</em></button>`).join("")||`<p class="mut">No hay prendas en esta categoría.</p>`}</div>`:empty}`},
 crear(){const ids=Object.values(B.sel).filter(Boolean);
 return `<div class="top"><h2>Armar outfit</h2><button class="btn g" data-act="surprise">Sorpréndeme</button></div>
 ${mine().length?`<section class="card">${ids.length?comp(ids)+adv(ids):`<p class="mut" style="margin:0">Elige una prenda de cada tipo para ver tu look.</p>`}
@@ -344,6 +344,8 @@ buy(){if(window.AndroidBilling&&AndroidBilling.buy)AndroidBilling.buy("premium")
 
 space(t){S.sp=t.dataset.s;sug=null;F="all";B={sel:{},name:""};const w=$("#wel");if(w)w.remove();save();render();scrollTo(0,0);if(!S.seen){S.seen=1;save();setTimeout(()=>A.help(),300)}},
 guide(){S.guide=S.guide=="vera"?"dante":"vera";save();render()},
+filter(t){F=t.dataset.k;render()},
+galleryToggle(){GALLERY=!GALLERY;F="all";render()},
 ofilter(t){OF=t.dataset.k;render()},
 demo(){const sh=(a,s)=>a.map(([name,cat,color,ss,price])=>({id:uid(),name,cat,color,seasons:ss.map(i=>SN[i]),img:"",wears:0,fav:false,sp:s}));
 const W=[["Crop top crema","blusa","#EBDCC8",[0,1,2],250],["Blusa de lino","blusa","#D9A18C",[0,1],380],["Suéter oversize","sueter","#8A6F8F",[2,3],520],["Jeans de tiro alto","pantalon","#5C7BA0",[0,1,2,3],700],["Falda midi","falda","#B8552E",[0,1,2],450],["Chamarra verde","abrigo","#2F4A40",[2,3],900],["Tenis mandarina","shoes","#F2EFE8",[0,1,2,3],1500],["Vestido floral","vestido","#C98B7A",[0,1],0],["Bolso beige","acc","#C9A66B",[0,1,2,3],600]];
