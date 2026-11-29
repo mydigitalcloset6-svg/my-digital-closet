@@ -39,7 +39,7 @@ main{max-width:980px;margin:0 auto;padding:12px 20px 110px}
 @media(min-width:820px){.grid2{grid-template-columns:1.4fr 1fr}}
 .comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
 .comp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--sd)}
-.ai-look-board{position:relative;overflow:hidden;min-height:440px;border-radius:24px;padding:22px;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.94),transparent 58%),radial-gradient(circle at 12% 8%,#fff9ed 0,transparent 35%),linear-gradient(135deg,#eee5d7,#d8ded5 55%,#f5eee3);color:#26332c;box-shadow:0 12px 28px rgba(22,35,27,.14);isolation:isolate}
+.today-look .comp{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:7px;max-width:520px}.today-look .comp img{object-fit:contain;padding:5px}\n.ai-look-board{position:relative;overflow:hidden;min-height:440px;border-radius:24px;padding:22px;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.94),transparent 58%),radial-gradient(circle at 12% 8%,#fff9ed 0,transparent 35%),linear-gradient(135deg,#eee5d7,#d8ded5 55%,#f5eee3);color:#26332c;box-shadow:0 12px 28px rgba(22,35,27,.14);isolation:isolate}
 .ai-look-board:before{content:"";position:absolute;inset:10px;border:1px solid rgba(62,79,66,.22);border-radius:17px;pointer-events:none}
 .ai-look-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px}
 .ai-look-head strong{font:800 13px system-ui;letter-spacing:2px;text-transform:uppercase;color:#394b40}
@@ -64,17 +64,17 @@ main{max-width:980px;margin:0 auto;padding:12px 20px 110px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;white-space:nowrap}
 .chip.on{background:var(--sd);border-color:var(--ac);color:#1F2A24;font-weight:700}
-.gr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));margin-top:12px}
-.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin-top:14px}
+.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px;margin-top:16px}
 .gallery-item{padding:10px;border-radius:20px;transition:transform .18s ease,border-color .18s ease;overflow:hidden}
 .gallery-item:active{transform:scale(.985)}
-.gallery-photo{display:grid;place-items:center;min-height:160px;border-radius:14px;background:#f1eee5;overflow:hidden}
-.gallery-photo img{width:100%;height:170px;aspect-ratio:auto;object-fit:contain!important;padding:9px;border-radius:14px;background:#f1eee5}
+.gallery-photo{display:grid;place-items:center;min-height:190px;border-radius:14px;background:#f1eee5;overflow:hidden}
+.gallery-photo img{width:100%;height:210px;aspect-ratio:auto;object-fit:contain!important;padding:12px;border-radius:14px;background:#f1eee5}
 .gallery-item span{margin-top:10px;font-size:14px;font-weight:700;color:var(--tx)}
 .gallery-item em{display:inline-block;margin-top:3px;padding:3px 9px;border-radius:99px;background:var(--sd);color:#39483f;font-size:11px;font-weight:700}
-@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.gallery-photo{min-height:190px}.gallery-photo img{height:200px}}
+@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}.gallery-photo{min-height:230px}.gallery-photo img{height:250px}}
 .it{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px;text-align:left}
-.it img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:var(--sd);display:block;padding:6px}
+.it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--sd);display:block}
 .it span{display:block;font-weight:500;margin-top:6px;font-size:14px}.it em{font-style:normal;color:var(--mut);font-size:12px}
 .fab{position:fixed;right:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 24px rgba(255,138,61,.45);z-index:5}
 @media(min-width:700px){.fab{bottom:28px}}
@@ -195,7 +195,7 @@ const none="Agrega una prenda superior, una inferior y calzado, y te armo looks 
 const a=both?`<div class="duo2">${bub("vera","¡Hola! Hoy es "+sea+": "+TIP[i].toLowerCase(),"spark")}${bub("dante",sug?why(sug,sea):none,sug?"idea":"think")}</div>`:bub(gn,sug?voice(gn,sea,sug):none,sug?"spark":"think");
 return `<section class="hero"><small>${d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})}</small><span class="em" aria-hidden="true">${SE[i]}</span><h1>${sea}</h1><p>${TIP[i]}</p></section>
 <section class="card" style="margin-top:16px"><h2 style="margin-bottom:12px">${both?"Vera y Dante te asesoran":"Tu asesor de estilo"}</h2>${a}
-${sug?`<div style="margin-top:14px">${comp(sug)}</div><div class="row" style="margin-top:14px"><button class="btn" data-act="sgplan">Usar hoy</button><button class="btn s" data-act="sgsave">Guardar outfit</button><button class="btn g" data-act="sugg">Otra idea</button></div>`:`<div class="row" style="margin-top:14px"><button class="btn" data-act="add">Agregar prenda</button><button class="btn g" data-act="demo">Cargar ejemplos</button></div>`}</section>
+${sug?`<div class="today-look" style="margin-top:14px">${comp(sug)}</div><div class="row" style="margin-top:14px"><button class="btn" data-act="sgplan">Usar hoy</button><button class="btn s" data-act="sgsave">Guardar outfit</button><button class="btn g" data-act="sugg">Otra idea</button></div>`:`<div class="row" style="margin-top:14px"><button class="btn" data-act="add">Agregar prenda</button><button class="btn g" data-act="demo">Cargar ejemplos</button></div>`}</section>
 <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><section class="card"><h2>Tu closet en números</h2><div class="stat" style="margin-top:10px"><div><b>${L.length}</b>prendas</div><div><b>${mineO().length}</b>outfits</div><div><b>${lost}</b>sin usar</div></div>
 ${cols?`<div class="sw" title="Colores de tu closet">${cols}</div>`:""}<p class="mut" style="margin-bottom:0">${top&&top.wears?`Tu prenda estrella: <b style="color:var(--tx)">${esc(top.name)}</b> (${top.wears} usos).`:"Marca “Usé hoy” en una prenda para ver tus favoritas."} Plan gratuito: ${S.g.length}/50 prendas.</p></section>
 <section class="card"><h2>Herramientas</h2><div class="row" style="margin-top:12px"><button class="btn" data-act="trip">Armar maleta</button><button class="chip" data-act="season">Estación: ${S.season||"automática"}</button><button class="chip" data-act="prem">⭐ Premium</button><button class="chip" data-act="install">Instalar app</button><button class="chip" data-act="south">Hemisferio: ${S.south?"sur":"norte"}</button></div><p class="mut" style="margin-bottom:0">Planea tu equipaje según los días y el clima del destino.</p></section></div>`}
