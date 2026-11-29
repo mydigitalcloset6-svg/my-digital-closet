@@ -310,8 +310,12 @@ function dressOverlay(avatar,items){
  const one=items.find(g=>g.cat==="vestido"||g.cat==="traje");
  const outer=items.find(g=>g.cat==="abrigo");
  const shoes=items.find(g=>g.cat==="shoes");
- const head=items.find(g=>g.cat==="acc"&&/gorra|gorro|boina|sombrero|lentes/i.test(g.name||""));
- const bag=items.find(g=>g.cat==="acc"&&/bolsa|bolso/i.test(g.name||""));
+ const acc=items.filter(g=>g.cat==="acc");
+ const findAcc=re=>acc.find(g=>re.test(g.name||""));
+ const head=findAcc(/gorra|gorro|boina|sombrero/i), glasses=findAcc(/lentes|gafas/i);
+ const bag=findAcc(/bolsa|bolso/i), necklace=findAcc(/collar|cadena|perla/i);
+ const earrings=findAcc(/arete|pendiente/i), wrist=findAcc(/reloj|pulsera|brazalete/i);
+ const scarf=findAcc(/bufanda|pañuelo|pashmina/i);
  const color=g=>/^#[0-9a-f]{6}$/i.test(g?.color||"")?g.color:"#8b9f91";
  const isV=avatar==="vera";
  const topPath=isV?"M119 158 Q145 142 177 148 L230 158 L247 247 Q218 265 183 261 Q145 265 112 246 Z":"M108 122 Q142 104 177 112 L246 126 L257 254 Q220 274 183 270 Q139 273 103 250 Z";
@@ -320,22 +324,18 @@ function dressOverlay(avatar,items){
  let shapes="";
  if(one)shapes+=`<path d="${dressPath}" fill="${color(one)}"/>`;
  else {
-  if(bottom){
-   if(bottom.cat==="falda")shapes+=`<path d="M128 250 Q178 263 233 250 L257 420 Q183 447 103 420 Z" fill="${color(bottom)}"/>`;
-   else if(bottom.cat==="short")shapes+=`<path d="M128 250 Q178 263 233 250 L235 329 L185 334 L180 301 L164 334 L116 329 Z" fill="${color(bottom)}"/>`;
-   else shapes+=`<path d="${bottomPath}" fill="${color(bottom)}"/>`;
-   shapes+=`<path d="M128 254 Q180 265 233 254" fill="none" stroke="rgba(40,35,35,.35)" stroke-width="3"/>`;
-  }
-  if(top){
-   shapes+=`<path d="${topPath}" fill="${color(top)}"/>`;
-   shapes+=`<path d="M119 162 Q98 183 91 232 L112 240 L133 185 M230 162 Q255 183 263 232 L244 240 L218 185" fill="${color(top)}" stroke="rgba(40,35,35,.25)" stroke-width="2"/>`;
-   shapes+=`<path d="M148 165 Q183 178 216 165" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`;
-  }
+  if(bottom){if(bottom.cat==="falda")shapes+=`<path d="M128 250 Q178 263 233 250 L257 420 Q183 447 103 420 Z" fill="${color(bottom)}"/>`;else if(bottom.cat==="short")shapes+=`<path d="M128 250 Q178 263 233 250 L235 329 L185 334 L180 301 L164 334 L116 329 Z" fill="${color(bottom)}"/>`;else shapes+=`<path d="${bottomPath}" fill="${color(bottom)}"/>`;shapes+=`<path d="M128 254 Q180 265 233 254" fill="none" stroke="rgba(40,35,35,.35)" stroke-width="3"/>`;}
+  if(top){shapes+=`<path d="${topPath}" fill="${color(top)}"/><path d="M119 162 Q98 183 91 232 L112 240 L133 185 M230 162 Q255 183 263 232 L244 240 L218 185" fill="${color(top)}" stroke="rgba(40,35,35,.25)" stroke-width="2"/><path d="M148 165 Q183 178 216 165" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`;}
  }
- if(outer)shapes+=`<path d="${topPath}" fill="${color(outer)}" fill-opacity=".9" stroke-dasharray="5 3"/>`;
- if(head)shapes+=`<ellipse cx="183" cy="42" rx="57" ry="20" fill="${color(head)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/>`;
+ if(outer)shapes+=`<path d="${topPath}" fill="${color(outer)}" fill-opacity=".88" stroke="rgba(40,35,35,.25)" stroke-width="3"/>`;
+ if(head)shapes+=`<path d="M128 49 Q130 10 183 12 Q237 10 239 49 L248 58 L119 58 Z" fill="${color(head)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/>`;
+ if(glasses)shapes+=`<g fill="none" stroke="${color(glasses)}" stroke-width="6"><circle cx="158" cy="76" r="15"/><circle cx="208" cy="76" r="15"/><path d="M173 76 L193 76 M143 72 L128 68 M223 72 L238 68"/></g>`;
+ if(earrings)shapes+=`<g fill="none" stroke="${color(earrings)}" stroke-width="4"><circle cx="125" cy="103" r="6"/><circle cx="241" cy="103" r="6"/></g>`;
+ if(necklace)shapes+=`<path d="M145 117 Q183 164 221 117" fill="none" stroke="${color(necklace)}" stroke-width="5"/><circle cx="183" cy="151" r="5" fill="${color(necklace)}"/>`;
+ if(scarf)shapes+=`<path d="M145 115 Q183 140 221 115 L211 182 L190 170 L176 185 Z" fill="${color(scarf)}" stroke="rgba(40,35,35,.25)" stroke-width="2"/>`;
+ if(wrist)shapes+=`<g fill="none" stroke="${color(wrist)}" stroke-width="6"><path d="M96 238 Q103 250 111 243"/><path d="M254 243 Q263 250 270 238"/></g>`;
  if(shoes)shapes+=`<g fill="${color(shoes)}" stroke="rgba(40,35,35,.3)" stroke-width="3"><path d="M112 490 Q135 480 160 492 L157 520 Q128 532 103 514 Z"/><path d="M195 490 Q222 480 247 492 L264 514 Q240 532 207 520 Z"/></g>`;
- if(bag)shapes+=`<path d="M258 285 Q280 280 294 297 L290 354 L255 354 Z" fill="${color(bag)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/>`;
+ if(bag)shapes+=`<path d="M258 285 Q280 280 294 297 L290 354 L255 354 Z" fill="${color(bag)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/><path d="M264 294 Q270 267 283 294" fill="none" stroke="${color(bag)}" stroke-width="4"/>`;
  return `<svg class="dress-overlay" viewBox="0 0 368 550" preserveAspectRatio="none" aria-label="Vista previa ilustrada de las prendas seleccionadas">${shapes}</svg>`;
 }
 V.probador=function(){
