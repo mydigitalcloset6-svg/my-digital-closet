@@ -307,8 +307,11 @@ let DRESS={category:"all",selected:[]};
 function dressOverlay(avatar,items){
  const top=items.find(g=>["playera","blusa","camisa","sueter"].includes(g.cat));
  const bottom=items.find(g=>["pantalon","falda","short"].includes(g.cat));
- const one=items.find(g=>g.cat==="vestido");
+ const one=items.find(g=>g.cat==="vestido"||g.cat==="traje");
  const outer=items.find(g=>g.cat==="abrigo");
+ const shoes=items.find(g=>g.cat==="shoes");
+ const head=items.find(g=>g.cat==="acc"&&/gorra|gorro|boina|sombrero|lentes/i.test(g.name||""));
+ const bag=items.find(g=>g.cat==="acc"&&/bolsa|bolso/i.test(g.name||""));
  const color=g=>/^#[0-9a-f]{6}$/i.test(g?.color||"")?g.color:"#8b9f91";
  const isV=avatar==="vera";
  const topPath=isV?"M119 158 Q145 142 177 148 L230 158 L247 247 Q218 265 183 261 Q145 265 112 246 Z":"M108 122 Q142 104 177 112 L246 126 L257 254 Q220 274 183 270 Q139 273 103 250 Z";
@@ -317,11 +320,23 @@ function dressOverlay(avatar,items){
  let shapes="";
  if(one)shapes+=`<path d="${dressPath}" fill="${color(one)}"/>`;
  else {
-  if(bottom)shapes+=`<path d="${bottomPath}" fill="${color(bottom)}"/>`;
-  if(top)shapes+=`<path d="${topPath}" fill="${color(top)}"/>`;
+  if(bottom){
+   if(bottom.cat==="falda")shapes+=`<path d="M128 250 Q178 263 233 250 L257 420 Q183 447 103 420 Z" fill="${color(bottom)}"/>`;
+   else if(bottom.cat==="short")shapes+=`<path d="M128 250 Q178 263 233 250 L235 329 L185 334 L180 301 L164 334 L116 329 Z" fill="${color(bottom)}"/>`;
+   else shapes+=`<path d="${bottomPath}" fill="${color(bottom)}"/>`;
+   shapes+=`<path d="M128 254 Q180 265 233 254" fill="none" stroke="rgba(40,35,35,.35)" stroke-width="3"/>`;
+  }
+  if(top){
+   shapes+=`<path d="${topPath}" fill="${color(top)}"/>`;
+   shapes+=`<path d="M119 162 Q98 183 91 232 L112 240 L133 185 M230 162 Q255 183 263 232 L244 240 L218 185" fill="${color(top)}" stroke="rgba(40,35,35,.25)" stroke-width="2"/>`;
+   shapes+=`<path d="M148 165 Q183 178 216 165" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`;
+  }
  }
- if(outer)shapes+=`<path d="${topPath}" fill="${color(outer)}" fill-opacity=".88" stroke-dasharray="5 3"/>`;
- return `<svg class="dress-overlay" viewBox="0 0 368 550" preserveAspectRatio="none" aria-label="Vista previa de colores de las prendas seleccionadas">${shapes}</svg>`;
+ if(outer)shapes+=`<path d="${topPath}" fill="${color(outer)}" fill-opacity=".9" stroke-dasharray="5 3"/>`;
+ if(head)shapes+=`<ellipse cx="183" cy="42" rx="57" ry="20" fill="${color(head)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/>`;
+ if(shoes)shapes+=`<g fill="${color(shoes)}" stroke="rgba(40,35,35,.3)" stroke-width="3"><path d="M112 490 Q135 480 160 492 L157 520 Q128 532 103 514 Z"/><path d="M195 490 Q222 480 247 492 L264 514 Q240 532 207 520 Z"/></g>`;
+ if(bag)shapes+=`<path d="M258 285 Q280 280 294 297 L290 354 L255 354 Z" fill="${color(bag)}" stroke="rgba(40,35,35,.3)" stroke-width="3"/>`;
+ return `<svg class="dress-overlay" viewBox="0 0 368 550" preserveAspectRatio="none" aria-label="Vista previa ilustrada de las prendas seleccionadas">${shapes}</svg>`;
 }
 V.probador=function(){
  const avatar=S.sp==="m"?"vera":S.sp==="h"?"dante":(DRESS.avatar||S.guide||"vera");
@@ -423,7 +438,7 @@ goplan(t){const k=$("#pd").value;if(!k)return;if(k<"2026-01-01"){toast("Elige un
 day(t){planDay(t.dataset.d)},
 setplan(t){S.p[PK(t.dataset.d)]=t.dataset.i;save();dlg.close();render();toast("Outfit planeado")},
 clearplan(t){delete S.p[PK(t.dataset.d)];save();dlg.close();render()},
-dressAvatar(t){DRESS.avatar=t.dataset.avatar;render()},dressCat(t){DRESS.category=t.dataset.cat;render()},dressPick(t){const id=t.dataset.id;DRESS.selected=DRESS.selected.includes(id)?DRESS.selected.filter(x=>x!==id):[...DRESS.selected,id];render()},dressClear(){DRESS.selected=[];render()},dressSurprise(){const ids=suggest(curSea());if(!ids||!ids.length){toast("Agrega más prendas a tu clóset para crear combinaciones");return}DRESS.selected=ids;render();toast("¡Nueva combinación lista!")},async dressAI(){await A.aiOutfit();if(aiLook?.ids?.length){DRESS.selected=aiLook.ids;render()}},dressRecommend(){const chosen=DRESS.selected.map(G).filter(Boolean);const detail=chosen.map(g=>g.name+" ("+(CATS[g.cat]||g.cat)+")").join(", ");A.ask(chosen.length?"Recomiéndame prendas nuevas que combinen con estas prendas de mi clóset: "+detail+". Distingue claramente las sugerencias nuevas de las que ya tengo.":"Recomiéndame qué prendas podría agregar a mi clóset para crear outfits versátiles.","recommend")},dressSave(){const ids=DRESS.selected.filter(id=>G(id));if(ids.length<2){toast("Elige al menos dos prendas");return}S.o.push({id:uid(),name:"Outfit del probador "+(S.o.length+1),items:ids,fav:false,sp:S.sp,occ:"Personalizado"});save();DRESS.selected=[];S.tab="outfits";render();toast("¡Outfit guardado en Mis outfits!")},cprev(){if(cal.y==2026&&cal.m==0){toast("El calendario inicia en enero de 2026");return}cal.m--;if(cal.m<0){cal.m=11;cal.y--}render()},cnext(){cal.m++;if(cal.m>11){cal.m=0;cal.y++}render()}};
+dressAvatar(t){DRESS.avatar=t.dataset.avatar;render()},dressCat(t){DRESS.category=t.dataset.cat;render()},dressPick(t){const id=t.dataset.id,g=G(id);if(!g)return;const slot= g.cat==="vestido"||g.cat==="traje"?"one":g.cat==="shoes"?"shoes":g.cat==="abrigo"?"outer":g.cat==="acc"?(/bolsa|bolso/i.test(g.name||"")?"bag":/gorra|gorro|boina|lentes|sombrero/i.test(g.name||"")?"head":"accessory"):["playera","blusa","camisa","sueter"].includes(g.cat)?"top":["pantalon","falda","short"].includes(g.cat)?"bottom":g.cat;const slotOf=x=>x.cat==="vestido"||x.cat==="traje"?"one":x.cat==="shoes"?"shoes":x.cat==="abrigo"?"outer":x.cat==="acc"?(/bolsa|bolso/i.test(x.name||"")?"bag":/gorra|gorro|boina|lentes|sombrero/i.test(x.name||"")?"head":"accessory"):["playera","blusa","camisa","sueter"].includes(x.cat)?"top":["pantalon","falda","short"].includes(x.cat)?"bottom":x.cat;if(DRESS.selected.includes(id))DRESS.selected=DRESS.selected.filter(x=>x!==id);else{DRESS.selected=DRESS.selected.filter(x=>slotOf(G(x))!==slot);if(slot==="one")DRESS.selected=DRESS.selected.filter(x=>!["top","bottom"].includes(slotOf(G(x))));if(slot==="top"||slot==="bottom")DRESS.selected=DRESS.selected.filter(x=>slotOf(G(x))!=="one");DRESS.selected.push(id)}render()},dressClear(){DRESS.selected=[];render()},dressSurprise(){const ids=suggest(curSea());if(!ids||!ids.length){toast("Agrega más prendas a tu clóset para crear combinaciones");return}DRESS.selected=ids;render();toast("¡Nueva combinación lista!")},async dressAI(){await A.aiOutfit();if(aiLook?.ids?.length){DRESS.selected=aiLook.ids;render()}},dressRecommend(){const chosen=DRESS.selected.map(G).filter(Boolean);const detail=chosen.map(g=>g.name+" ("+(CATS[g.cat]||g.cat)+")").join(", ");A.ask(chosen.length?"Recomiéndame prendas nuevas que combinen con estas prendas de mi clóset: "+detail+". Distingue claramente las sugerencias nuevas de las que ya tengo.":"Recomiéndame qué prendas podría agregar a mi clóset para crear outfits versátiles.","recommend")},dressSave(){const ids=DRESS.selected.filter(id=>G(id));if(ids.length<2){toast("Elige al menos dos prendas");return}S.o.push({id:uid(),name:"Outfit del probador "+(S.o.length+1),items:ids,fav:false,sp:S.sp,occ:"Personalizado"});save();DRESS.selected=[];S.tab="outfits";render();toast("¡Outfit guardado en Mis outfits!")},cprev(){if(cal.y==2026&&cal.m==0){toast("El calendario inicia en enero de 2026");return}cal.m--;if(cal.m<0){cal.m=11;cal.y--}render()},cnext(){cal.m++;if(cal.m>11){cal.m=0;cal.y++}render()}};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t&&A[t.dataset.act])A[t.dataset.act](t)});
 document.addEventListener("change",e=>{if(e.target.id!="tf"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k|0;c.height=im.height*k|0;c.getContext("2d").drawImage(im,0,0,c.width,c.height);TRY.ph=c.toDataURL("image/jpeg",.8);render()};im.src=r.result};r.readAsDataURL(e.target.files[0])});
 let DR=null;document.addEventListener("pointerdown",e=>{if(e.target.classList.contains("ov")){DR={el:e.target,b:$("#tr").getBoundingClientRect(),dx:e.offsetX,dy:e.offsetY};e.target.setPointerCapture(e.pointerId)}});
